@@ -84,11 +84,10 @@ print(df.head(20))
 final_df = df.groupby(['sex', 'class']).agg(
     passenger_count=('survived', 'count'),
     survival_rate=('survived', 'mean')
-).reset_index()
+).reset_index() #to seperate sex and clss colum
 
 final_df = final_df.sort_values(
     by='survival_rate',
     ascending=False
 )
-
 print(final_df)
