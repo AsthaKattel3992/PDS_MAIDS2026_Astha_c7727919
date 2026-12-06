@@ -96,7 +96,5 @@ df = pd.read_csv('Data/dirtydata.csv')
 # Discovering Duplicates
 print(df.duplicated())  #Returns True for every row that is a duplicate
 
-
-
 # Removing Duplicates
 df.drop_duplicates(inplace = True)
