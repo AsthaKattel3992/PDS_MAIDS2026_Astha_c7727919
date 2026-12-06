@@ -26,13 +26,13 @@ print(os.getcwd())
 file_path = Path("data") / "data.csv"
 print(file_path)
 
-df = pd.read_csv(file_path)
-print(df)
+# df = pd.read_csv(file_path)
+# print(df)
 
 
 # TASK3 - DATA VALIDATION
 
-df = pd.read_csv("data.csv", index_col=0)
+df = pd.read_csv("Data/data.csv", index_col=0)
 
 print("Shape (rows, columns):")
 print(df.shape)
