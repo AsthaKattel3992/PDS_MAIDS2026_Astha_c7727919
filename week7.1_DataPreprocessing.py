@@ -72,3 +72,31 @@ df = pd.read_csv('Data/dirtydata.csv')
 # REMOVING ROWS IF DATE ROWS IS EMPTY
 # empty_daterows = df.dropna(subset=['Date'], inplace = True)
 # print(empty_daterows.loc[7, 'Duration'] = 45)
+
+
+
+
+# # Replacing Values
+# df.loc[7, 'Duration'] = 45
+
+# for x in df.index:
+#     if df.loc[x, "Duration"] > 120:
+#         df.loc[x, "Duration"] = 120   #If the value is higher than 120, set it to 120
+
+
+
+
+# # Removing Rows
+
+# for x in df.index:
+#     if df.loc[x, "Duration"] > 120:
+#         df.drop(x, inplace = True)  #Delete rows where "Duration" is higher than 120
+
+
+# Discovering Duplicates
+print(df.duplicated())  #Returns True for every row that is a duplicate
+
+
+
+# Removing Duplicates
+df.drop_duplicates(inplace = True)
