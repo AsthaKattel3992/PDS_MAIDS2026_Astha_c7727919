@@ -1,6 +1,11 @@
-# creating dataset
 
 import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+
+# creating dataset
 data = {
     "Hours_Studied": [1,2,3,4,5,6,7,8,9,10],
     "Exam_Score": [40,42,50,55,60,65,70,75,85,90]
@@ -10,7 +15,7 @@ print(df)
 
 
 # Visualise the Data
-import matplotlib.pyplot as plt
+
 
 plt.scatter(df["Hours_Studied"], df["Exam_Score"])
 plt.xlabel("Hours Studied")
@@ -31,7 +36,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 #
 # TRAIN THE MODEL
-from sklearn.linear_model import LinearRegression
+
 
 model = LinearRegression()
 
@@ -45,7 +50,7 @@ print(predictions)
 
 
 # Evaluate the Model
-from sklearn.metrics import mean_squared_error, r2_score
+
 
 mse = mean_squared_error(y_test, predictions)
 r2 = r2_score(y_test, predictions)
@@ -53,3 +58,13 @@ r2 = r2_score(y_test, predictions)
 print("Mean Squared Error:", mse)
 
 print("R² Score:", r2)
+
+# Task 8 – Visualise the Regression Line
+plt.scatter(X, y)
+plt.plot(X, model.predict(X), color="red")
+plt.xlabel("Hours Studied")
+plt.ylabel("Exam Score")
+plt.show()
+
+# Task 9 – Make a Prediction
+model.predict([[7.5]])
