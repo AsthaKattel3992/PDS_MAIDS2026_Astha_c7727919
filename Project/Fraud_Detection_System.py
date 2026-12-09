@@ -28,7 +28,6 @@ if __name__ == "__main__":
 # df["isFraud"].value_counts()   # how many fraud vs not fraud
 
 
-# ---------- 2. EXPLORE DATA (EDA) ----------
 print("\nMissing values:\n", data.isna().sum())
 print("\nFraud count:\n", data['isFraud'].value_counts())
 print("\nFraud rate by type:\n", data.groupby('type')['isFraud'].mean())
