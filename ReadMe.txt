@@ -165,3 +165,4 @@ Conclusion
 Logistic regression seemed to work well on this dataset and did not miss many frauds. The transaction type was a good indicator as all the fraud was either TRANSFER or CASH_OUT. 
 Other models should be tried and the missing values could be filled rather than deleted.
 
+____________________________________________________________________________________________________________________________________________
