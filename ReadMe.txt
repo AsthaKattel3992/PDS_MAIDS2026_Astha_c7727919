@@ -65,7 +65,9 @@ scikit-learn
 4.Run the Code
 
 Go to the exact path of code
-Open and run the script
+Open and run the script 
+
+note: Project must be inside Project Folder
 
 example:
 python .\week1_code_quality_1.1.py
@@ -84,10 +86,82 @@ DATASET
 
 For Financial Detection Dataset is provided named as "Financial_Transactions.csv", whose original data is derived from a simulator named PaySim(African country).
 Dataset have transaction types: CASH-IN, CASH-OUT, DEBIT, PAYMENT, and TRANSFER. 
-Size of dataset is 34192 rows and 11 columns. Target Column is "isFraud", where 1 indicates the transaction was Fraud and 0 indicate transaction is normal.
+Size of dataset is 24192 rows and 11 columns. Target Column is "isFraud", where 1 indicates the transaction was Fraud and 0 indicate transaction is normal.
 
 LIBRARIES
 LANGUAGE: Python 3
 Visualization: matplotlib, Seaborn
 Data Manipulation: Numpy, Pandas
-Machine Learning And Serialization: S
+Machine Learning And Serialization: Pickle, Scikit-learn
+UI : Gradio
+
+Method
+1. Load the data
+The load_data() function reads the CSV file with pandas and prints the number of rows and columns.
+
+2. Check the data
+The program prints the first rows, the missing values and the number of fraud cases. There are 15,979 normal and 8,213 fraud transactions.
+
+3. Clean the data
+Column Dropped Since, many rows does not have Transaction type and It is sensiitve value to fill out random values on it.
+
+There are many negative values. Balance cannot be negative. so, treated it as missing value
+
+Two columns nameOrig and nameDest contains value which is different form each other. so there is no any pattern to learn. That is why it is deleted.
+
+"Amount Category" has just label (High, Medium, Low) of "Amount" column. Since it addup no new information "Amount Category" is deleted.
+
+This leaves 18,272 rows.
+
+4. Explore the data
+The mean, median and skew show that a few very large transactions pull the average up. Fraud only happens in two types: TRANSFER (75.81%) and CASH_OUT (42.57%).
+
+5. Preparing the Features
+
+"amount" and the four balances have a  used log to make the numbers smaller and therefore they won’t affect the model too much.
+
+"type" is changed to 0(Normal Transaction) and 1(Fraud Transaction). Since, the model can’t read words.
+
+Seperate Feature abd Target Variable.
+
+6. Splitting the Data
+
+67% is used for Training and 33% for Testing.
+Random_state=7 means the same split each time.
+
+
+7. Training the Model
+
+A logistic regression model was used as it was easy to explain and suited a Yes/No answer.
+
+
+8. Testing and Saving the Model
+
+The model was then tested against unseen data and saved using pickle so that the app could use it.
+
+
+CHARTS
+
+Fraud Count  - How many transactions are normal or fraud.
+Transactions By Type - Which Type Contain Fraud
+Correlation Heatmap - How the number columns are related
+Confusion Matrix - Right or Wrong Prediction
+
+RESULTS
+Accuracy 0.97%
+Precision 0.993%
+Recall 0.97%
+F1-Score 0.95%
+
+Web app
+The gradio app takes the details of a transaction and tells if it looks like fraud, giving the % chance that it is fraud.
+
+
+Limitations
+The data comes from a simulator therefore the results might be different in real life.
+When all the rows that had a missing value were removed then 24% of the data was lost.
+
+Conclusion
+Logistic regression seemed to work well on this dataset and did not miss many frauds. The transaction type was a good indicator as all the fraud was either TRANSFER or CASH_OUT. 
+Other models should be tried and the missing values could be filled rather than deleted.
+

@@ -68,9 +68,7 @@ plt.show()
 
 correlation_matrix = cleaned_data.corr(numeric_only=True)
 sns.heatmap(correlation_matrix, annot=True, fmt=".2f", cmap="coolwarm")
-            
-# sns.heatmap(cleaned_data[number_columns].corr(), annot=True, fmt='.2f', cmap='coolwarm')
-
+ 
 plt.title('Correlation Heatmap')
 plt.tight_layout()
 plt.savefig('images/3_correlation.png')
