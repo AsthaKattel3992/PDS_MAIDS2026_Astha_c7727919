@@ -125,18 +125,15 @@ The mean, median and skew show that a few very large transactions pull the avera
 Seperate Feature abd Target Variable.
 
 6. Splitting the Data
-
 67% is used for Training and 33% for Testing.
 Random_state=7 means the same split each time.
 
 
 7. Training the Model
-
 A logistic regression model was used as it was easy to explain and suited a Yes/No answer.
 
 
 8. Testing and Saving the Model
-
 The model was then tested against unseen data and saved using pickle so that the app could use it.
 
 
@@ -166,3 +163,7 @@ Logistic regression seemed to work well on this dataset and did not miss many fr
 Other models should be tried and the missing values could be filled rather than deleted.
 
 ____________________________________________________________________________________________________________________________________________
+
+AUTHOR
+Astha Kattel
+GitHub: https://github.com/AsthaKattel3992
