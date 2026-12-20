@@ -5,28 +5,28 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.linear_model import LinearRegression
 import pickle
 
-# dataframe = pd.read_csv('Data/diabetes.csv')
-#
-# array = dataframe.values
-# X = array[:,0:8]
-# Y = array[:,8]
-# test_size = 0.33
-# seed = 7 #used to initialize a random number generator
-#
-# X_train, X_test, Y_train, Y_test = model_selection.train_test_split(X, Y,
-# test_size=test_size, random_state=seed)
-#
-# # Fit the model on training set
-# model = LogisticRegression(solver='lbfgs', max_iter=1000)
-# model.fit(X_train, Y_train)
-#
-# # save the model to disk
-# filename = 'finalized_model.sav'
-# pickle.dump(model, open(filename, 'wb')) #Save trained model file as finalized_model.sav, to send file to others
-#
-# loaded_model = pickle.load(open(filename, 'rb'))
-# result = loaded_model.score(X_test, Y_test)
-# print(result)
+dataframe = pd.read_csv('Data/diabetes.csv')
+
+array = dataframe.values
+X = array[:,0:8]
+Y = array[:,8]
+test_size = 0.33
+seed = 7 #used to initialize a random number generator
+
+X_train, X_test, Y_train, Y_test = model_selection.train_test_split(X, Y,
+test_size=test_size, random_state=seed)
+
+# Fit the model on training set
+model = LogisticRegression(solver='lbfgs', max_iter=1000)
+model.fit(X_train, Y_train)
+
+# save the model to disk
+filename = 'finalized_model.sav'
+pickle.dump(model, open(filename, 'wb')) #Save trained model file as finalized_model.sav, to send file to others
+
+loaded_model = pickle.load(open(filename, 'rb'))
+result = loaded_model.score(X_test, Y_test)
+print(result)
 
 
 

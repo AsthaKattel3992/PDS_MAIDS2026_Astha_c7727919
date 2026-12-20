@@ -13,36 +13,36 @@ scores = np.array([
 # # column= assesment
 
 # TASK 1
-# print(scores.shape)
+print(scores.shape)
 
 
 # # TASK 2
-# print(average(scores, axis=1))
+print(average(scores, axis=1))
 
-# print(average(scores, axis=0))
+print(average(scores, axis=0))
 
 
 # # TASK3
-# Student_assesment = np.all(scores >= 40, axis=1)
-# print(Student_assesment)
+Student_assesment = np.all(scores >= 40, axis=1)
+print(Student_assesment)
 
-# No_of_Stduent_passsed = np.sum(Student_assesment)
-# print(No_of_Stduent_passsed)
+No_of_Stduent_passsed = np.sum(Student_assesment)
+print(No_of_Stduent_passsed)
 
 
 
 # # TASK4 -High Performers
-# Distinction_on_average = scores.mean(axis=1)>=70
-# print(Distinction_on_average)
+Distinction_on_average = scores.mean(axis=1)>=70
+print(Distinction_on_average)
 
-# avg_scores = scores.mean(axis=1)
-# print(avg_scores[avg_scores >= 70])
+avg_scores = scores.mean(axis=1)
+print(avg_scores[avg_scores >= 70])
 
 
 # # TASK5 - Normalisation
 
-# Normalised_score = (scores-scores.min()) / (scores.max()-scores.min())
-# print(Normalised_score)
+Normalised_score = (scores-scores.min()) / (scores.max()-scores.min())
+print(Normalised_score)
 
 
 # TASK6 - Data Filtering

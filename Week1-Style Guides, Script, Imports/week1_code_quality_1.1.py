@@ -1,4 +1,4 @@
-# print("week1-code quality lab")
+print("week1-code quality lab")
 
 def final_total(numbers,result,list=[]):
 

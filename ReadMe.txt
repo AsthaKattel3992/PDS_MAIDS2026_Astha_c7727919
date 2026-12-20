@@ -86,3 +86,8 @@ For Financial Detection Dataset is provided named as "Financial_Transactions.csv
 Dataset have transaction types: CASH-IN, CASH-OUT, DEBIT, PAYMENT, and TRANSFER. 
 Size of dataset is 34192 rows and 11 columns. Target Column is "isFraud", where 1 indicates the transaction was Fraud and 0 indicate transaction is normal.
 
+LIBRARIES
+LANGUAGE: Python 3
+Visualization: matplotlib, Seaborn
+Data Manipulation: Numpy, Pandas
+Machine Learning And Serialization: S

@@ -21,21 +21,25 @@ x_train, x_test, y_train, y_test= train_test_split(x,y)
 #scale data
 scaler = StandardScaler()
 x_train_scaled = scaler.fit_transform(x_train)
-x_test_scaled = scaler.fit_transform(x_test)
+x_test_scaled = scaler.transform(x_test)
 
 #Create the model
 model = MLPClassifier(max_iter=1000, alpha=1)
-model.fit(x_train, y_train)
-print("Model Accuracy on training set:", model.score(x_train, y_train))
-print("Model Accuracy on Test Set:", model.score(x_test, y_test))
+model.fit(x_train_scaled, y_train)
+print("Model Accuracy on training set:", model.score(x_train_scaled, y_train))
+print("Model Accuracy on Test Set:", model.score(x_test_scaled, y_test))
 
 
 #create a function for gradio
 def diabetes(Pregnancies, Glucose, Blood_Pressure, SkinThickness, Insulin,BMI,Diabetes_Pedigree, Age):
     x = np.array([Pregnancies,Glucose,Blood_Pressure,SkinThickness,Insulin,BMI,Diabetes_Pedigree,Age])
-    prediction = model.predict(x.reshape(1, -1))
-    return prediction
-
+    # prediction = model.predict(x.reshape(1, -1))
+    # return prediction
+    x_scaled = scaler.transform(x.reshape(1, -1))
+    prediction = model.predict(x_scaled)[0]
+    if prediction == 1:
+        return "Diabetes"
+    return "No diabetes"
 
 outputs = gr.Textbox()
 app = gr.Interface(fn=diabetes,

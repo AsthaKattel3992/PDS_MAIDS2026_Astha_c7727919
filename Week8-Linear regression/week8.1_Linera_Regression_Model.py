@@ -8,42 +8,42 @@ import os
 #Read the datasets
 dataset=pd.read_csv("data/weight-height.csv")
 #Check the dataset
-# print(dataset.head())
+print(dataset.head())
 #
 # #check if null values is present in dataset or not.....
-# dataset.isnull().sum()
+dataset.isnull().sum()
 # #Checking the dimensions of the dataset
-# print(dataset.shape)
+print(dataset.shape)
 #
 # #Plot Gender vs Weight
-# x1 = dataset.iloc[:, 0].values
-# y1 = dataset.iloc[:, 2].values
-# plt.scatter(x1,y1,label='Gender',color='Green',s=50)
-# plt.xlabel('Gender')
-# plt.ylabel('Weight')
-# plt.title('Gender vs Weight')
-# plt.legend()
-# plt.show()
+x1 = dataset.iloc[:, 0].values
+y1 = dataset.iloc[:, 2].values
+plt.scatter(x1,y1,label='Gender',color='Green',s=50)
+plt.xlabel('Gender')
+plt.ylabel('Weight')
+plt.title('Gender vs Weight')
+plt.legend()
+plt.show()
 #
 #
 # #Plot Height vs Weight.
-# x2 = dataset.iloc[:, 1].values
-# y2 = dataset.iloc[:, 2].values
-# plt.scatter(x2,y2,label='Height',color='Orange',s=50)
-# plt.xlabel('Height')
-# plt.ylabel('Weight')
-# plt.title('Height vs Weight')
-# plt.legend(loc="upper left")
-# plt.show()
+x2 = dataset.iloc[:, 1].values
+y2 = dataset.iloc[:, 2].values
+plt.scatter(x2,y2,label='Height',color='Orange',s=50)
+plt.xlabel('Height')
+plt.ylabel('Weight')
+plt.title('Height vs Weight')
+plt.legend(loc="upper left")
+plt.show()
 
-#separating the dependent and independent values....
+# Separating the dependent and independent values....
 #X-Independent variable
-# X = dataset.iloc[:, 1:2].values
-# print(X)
+X = dataset.iloc[:, 1:2].values
+print(X)
 #
-# #y-dependent or target variable
-# y = dataset.iloc[:, 2].values
-# print(y)
+# y-dependent or target variable
+y = dataset.iloc[:, 2].values
+print(y)
 
 
 X = dataset[["Weight"]]

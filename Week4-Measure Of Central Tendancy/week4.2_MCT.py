@@ -15,7 +15,7 @@ salary_df = pd.DataFrame({
 
  # 1. Compute initial statistics
 mean = salary_df["Salary"].mean()
-media = salary_df["Salary"].median()
+median = salary_df["Salary"].median()
 std = salary_df["Salary"].std()
 skew= salary_df["Salary"].skew()
 
@@ -62,8 +62,8 @@ plt.show()
 
 
 # 3. Calculate percentages above 80 and below 50
-score_above_80 = np.mean(scores > 80) * 100
-score_below_50 = np.mean(scores < 50) * 100
+pct_above_80 = np.mean(scores > 80) * 100
+pct_below_50 = np.mean(scores < 50) * 100
 
 print(f"\n--- Normal Distribution Simulation ---")
 print(f"Percentage scoring above 80: {pct_above_80:.2f}%")
